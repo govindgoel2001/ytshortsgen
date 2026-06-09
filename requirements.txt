@@ -16,3 +16,6 @@ PyYAML>=6.0
 # ffmpeg must be installed separately and on PATH (winget install Gyan.FFmpeg)
 # Optional auto-captions:
 #   pip install openai-whisper
+
+# --- ai (OPTIONAL; only needed for the --ai copywriter flag) ---
+anthropic>=0.40.0

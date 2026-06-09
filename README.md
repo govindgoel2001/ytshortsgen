@@ -9,6 +9,7 @@ This is a 3-stage pipeline:
 | **find** | Surfaces *which* players / matches / moments are spiking right now (Google Trends + Reddit). Text data only — tells you **what** to make. | `src/find/trend_radar.py` |
 | **edit** | Takes clips **you** drop into `input_clips/`, reframes to 9:16, adds music, a hook-text overlay, and optional auto-captions. | `src/edit/editor.py` |
 | **post** | Uploads finished Shorts to YouTube via the official Data API v3. | `src/post/youtube_upload.py` |
+| **ai** *(optional)* | Auto-writes the hook, title, description, and hashtags from a one-line description of the moment. The **only** part that uses an API key. | `src/ai/copywriter.py` |
 
 ---
 
@@ -67,6 +68,23 @@ python -m src.pipeline post output/clip1_short.mp4 \
 ```
 
 Run `python -m src.pipeline --help` for all flags.
+
+### Optional: let AI write the copy
+
+If you set `ANTHROPIC_API_KEY` in `.env` (and `pip install anthropic`), you can
+skip writing hooks/titles yourself. Describe the moment and the `--ai` flag does
+the rest:
+
+```bash
+# AI writes the hook (burned on the video) + saves title/description/tags
+python -m src.pipeline edit --ai "Messi scores a last-minute free kick vs Brazil" --music music/beat.mp3
+
+# post reuses that saved copy automatically — no --title needed
+python -m src.pipeline post output/clip1_short.mp4 --privacy private
+```
+
+Everything still works **without** a key — `--ai` is purely opt-in. Defaults to
+`claude-opus-4-6`; set `ANTHROPIC_MODEL=claude-haiku-4-5` for cheaper/faster copy.
 
 ---
 
