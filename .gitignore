@@ -1,0 +1,17 @@
+# secrets
+.env
+client_secret.json
+token.json
+
+# media (don't commit footage you may not have rights to redistribute)
+input_clips/*
+music/*
+output/*
+!**/.gitkeep
+
+# python
+__pycache__/
+*.pyc
+.venv/
+venv/
+*.srt

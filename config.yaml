@@ -1,0 +1,30 @@
+# Defaults for the pipeline. Override any of these via CLI flags.
+
+find:
+  # Google Trends seed terms. Rising queries around these get surfaced.
+  seeds:
+    - "world cup"
+    - "football"
+    - "fifa"
+  geo: ""              # "" = worldwide, or "US", "GB", "IN", ...
+  subreddits:
+    - soccer
+    - football
+  top_n: 25
+
+edit:
+  resolution: [1080, 1920]   # 9:16
+  background: blur            # "blur" (fill via blurred copy) or "black"
+  music_volume: 0.18         # 0.0-1.0, mixed under original audio
+  hook_seconds: 3.0          # how long the hook text stays on screen
+  hook_fontsize: 64
+  captions: false            # true = auto-transcribe + burn subtitles (needs whisper)
+  max_seconds: 60            # Shorts must be <= 60s
+
+post:
+  category_id: "17"          # 17 = Sports
+  default_privacy: private   # private | unlisted | public  (start private!)
+  tags:
+    - shorts
+    - football
+    - worldcup

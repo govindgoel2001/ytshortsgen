@@ -1,0 +1,18 @@
+# --- find ---
+pytrends>=4.9.2          # Google Trends rising queries
+praw>=7.7.0              # Reddit (optional, for r/soccer trend signals)
+requests>=2.31.0
+
+# --- post ---
+google-api-python-client>=2.100.0
+google-auth-oauthlib>=1.1.0
+google-auth-httplib2>=0.1.1
+
+# --- config ---
+python-dotenv>=1.0.0
+PyYAML>=6.0
+
+# --- edit ---
+# ffmpeg must be installed separately and on PATH (winget install Gyan.FFmpeg)
+# Optional auto-captions:
+#   pip install openai-whisper
